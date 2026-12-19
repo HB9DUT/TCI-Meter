@@ -15,11 +15,11 @@ Darunter stehen Band, Mode, Frequenz, Pegel und SNR. Die Daten kommen live über
 
 ## Installation
 
-1. Unter [**Releases**](https://github.com/HB9DUT/TCI_Meter/releases/latest) die aktuelle `TciMeter-Setup-x.y.z.exe` herunterladen.
+1. Unter [**Releases**](https://github.com/HB9DUT/TCI-Meter/releases/latest) die aktuelle `TciMeter-Setup-x.y.z.exe` herunterladen.
 2. Die Datei ausführen und dem Assistenten folgen.
    - Es sind **keine Administratorrechte** nötig, die Installation erfolgt standardmässig nur für den aktuellen Benutzer.
      Auf Wunsch kann für alle Benutzer installiert werden.
-   - Die **.NET 8 Desktop Runtime** wird benötigt. Fehlt sie, lädt der Installer sie automatisch herunter und
+   - Die **.NET 10 Desktop Runtime** wird benötigt. Fehlt sie, lädt der Installer sie automatisch herunter und
      installiert sie (eine Administrator-Bestätigung).
    - Optional wird ein Desktop-Symbol angelegt, im Startmenü gibt es immer einen Eintrag.
 3. Beim ersten Start die Verbindung zum Transceiver einrichten (siehe unten).
@@ -41,7 +41,7 @@ sobald der Server erreichbar ist.
 ## Bedienung
 
 - **Einstellungen:** Zahnrad unten rechts oder Rechtsklick auf das Meter.
-  - *Rufzeichen* – erscheint im Fenstertitel («HB9XYZ - TCI-Meter»)
+  - *Rufzeichen* – erscheint im Fenstertitel («HB9XYZ - TCI-Meter»); ohne Eingabe `NOCALL`
   - *Sprache* – Deutsch oder Englisch; *Auto* folgt der Windows-Anzeigesprache
   - *Darstellung* – dunkles oder helles Zifferblatt und Fenster
   - *Host / Port* des TCI-Servers
@@ -49,6 +49,7 @@ sobald der Server erreichbar ist.
   - *PO max (W)* – Vollausschlag der Leistungsanzeige, passend zur Sendeleistung des Geräts
   - *Senden (auch Tune)* – Zeiger zeigt die Sendeleistung **oder** das SWR
 - **Rechtsklick:** Einstellungen, *Immer im Vordergrund*, Info
+- Fenstergrösse und -position werden gemerkt und beim nächsten Start wiederhergestellt.
 - Die Einstellungen werden pro Windows-Benutzer gespeichert und bleiben bei Updates erhalten.
 
 Der **SNR** ist eine Schätzung: TCI liefert nur den Pegel, das Rauschniveau wird aus dem Pegelverlauf der letzten

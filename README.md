@@ -16,11 +16,11 @@ All data is read live over TCI.
 
 ## Installation
 
-1. Download the latest `TciMeter-Setup-x.y.z.exe` from [**Releases**](https://github.com/HB9DUT/TCI_Meter/releases/latest).
+1. Download the latest `TciMeter-Setup-x.y.z.exe` from [**Releases**](https://github.com/HB9DUT/TCI-Meter/releases/latest).
 2. Run the file and follow the wizard.
    - **No administrator rights** are required for the app itself; by default the app is installed for the current user only.
      Installing for all users is possible on request.
-   - The **.NET 8 Desktop Runtime** is required. If it is missing, the installer downloads and installs it
+   - The **.NET 10 Desktop Runtime** is required. If it is missing, the installer downloads and installs it
      automatically (one administrator confirmation prompt).
    - A desktop shortcut is optional; a Start menu entry is always created.
 3. On first start, set up the connection to your transceiver (see below).
@@ -41,7 +41,7 @@ server is reachable.
 ## Usage
 
 - **Settings:** gear icon at the bottom right, or right-click the meter.
-  - *Callsign* – shown in the window title ("HB9XYZ - TCI-Meter")
+  - *Callsign* – shown in the window title ("HB9XYZ - TCI-Meter"); `NOCALL` if not set
   - *Language* – English or German; *Auto* follows the Windows display language
   - *Theme* – dark or light dial and window
   - *Host / Port* of the TCI server
@@ -49,6 +49,7 @@ server is reachable.
   - *PO max (W)* – full-scale value of the power reading, matching your radio's output power
   - *Transmit (incl. Tune)* – the needle shows the output power **or** the SWR
 - **Right-click menu:** Settings, *Always on top*, Info
+- The window size and position are remembered and restored at the next start.
 - Settings are stored per Windows user and are kept when you update.
 
 The **SNR** is an estimate: TCI only provides the signal level, so the noise floor is derived from the level history of

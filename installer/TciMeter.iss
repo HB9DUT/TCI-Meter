@@ -48,12 +48,12 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [CustomMessages]
 german.DeleteSettings=Sollen auch die gespeicherten Einstellungen (Rufzeichen, TCI-Host usw.) gelöscht werden?
 english.DeleteSettings=Also delete the saved settings (callsign, TCI host, etc.)?
-german.RuntimeDownload=.NET 8 Desktop Runtime wird heruntergeladen ...
-english.RuntimeDownload=Downloading .NET 8 Desktop Runtime ...
-german.RuntimeInstalling=.NET 8 Desktop Runtime wird installiert ...
-english.RuntimeInstalling=Installing .NET 8 Desktop Runtime ...
-german.RuntimeFailed=Die .NET 8 Desktop Runtime konnte nicht installiert werden.%nBitte manuell von https://dotnet.microsoft.com/download/dotnet/8.0 installieren und das Setup erneut starten.
-english.RuntimeFailed=The .NET 8 Desktop Runtime could not be installed.%nPlease install it manually from https://dotnet.microsoft.com/download/dotnet/8.0 and run this setup again.
+german.RuntimeDownload=.NET 10 Desktop Runtime wird heruntergeladen ...
+english.RuntimeDownload=Downloading .NET 10 Desktop Runtime ...
+german.RuntimeInstalling=.NET 10 Desktop Runtime wird installiert ...
+english.RuntimeInstalling=Installing .NET 10 Desktop Runtime ...
+german.RuntimeFailed=Die .NET 10 Desktop Runtime konnte nicht installiert werden.%nBitte manuell von https://dotnet.microsoft.com/download/dotnet/10.0 installieren und das Setup erneut starten.
+english.RuntimeFailed=The .NET 10 Desktop Runtime could not be installed.%nPlease install it manually from https://dotnet.microsoft.com/download/dotnet/10.0 and run this setup again.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -72,12 +72,12 @@ Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags
 
 [Code]
 const
-  RuntimeUrl = 'https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe';
+  RuntimeUrl = 'https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe';
 
 var
   DownloadPage: TDownloadWizardPage;
 
-// True if a .NET 8.x Desktop Runtime (x64) is installed.
+// True if a .NET 10.x Desktop Runtime (x64) is installed.
 function DesktopRuntimeInstalled: Boolean;
 var
   Names: TArrayOfString;
@@ -86,7 +86,7 @@ var
 begin
   Result := False;
   // the runtime folder is the reliable check (SDK-only machines have no registry entry)
-  if FindFirst(ExpandConstant('{commonpf64}\dotnet\shared\Microsoft.WindowsDesktop.App\8.*'), Found) then
+  if FindFirst(ExpandConstant('{commonpf64}\dotnet\shared\Microsoft.WindowsDesktop.App\10.*'), Found) then
   begin
     FindClose(Found);
     Result := True;
@@ -94,7 +94,7 @@ begin
   end;
   if RegGetValueNames(HKLM64, 'SOFTWARE\dotnet\Setup\InstalledVersions\x64\sharedfx\Microsoft.WindowsDesktop.App', Names) then
     for I := 0 to GetArrayLength(Names) - 1 do
-      if Copy(Names[I], 1, 2) = '8.' then
+      if Copy(Names[I], 1, 3) = '10.' then
       begin
         Result := True;
         Exit;

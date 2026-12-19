@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Publishes the app and builds the Inno Setup installer: installer\Output\TciMeter-Setup-<version>.exe
-# Requires the .NET 8 SDK and Inno Setup 6.
+# Requires the .NET 10 SDK and Inno Setup 6.
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -20,7 +20,7 @@ $iscc = @(
 ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $iscc) { throw 'Inno Setup 6 (ISCC.exe) not found.' }
 
-# framework-dependent single file (small); the installer downloads the .NET 8 Desktop Runtime if missing
+# framework-dependent single file (small); the installer downloads the .NET 10 Desktop Runtime if missing
 $out = "$root\publish\installer"
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 dotnet publish "$root\TciMeter.csproj" -c Release -r win-x64 --self-contained false `

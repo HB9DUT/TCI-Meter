@@ -8,8 +8,15 @@ namespace TciMeter;
 
 public sealed class Settings
 {
-    /// <summary>Amateur radio callsign shown in the window title ("CALL - TCI-Meter"); empty = "TCI-Meter".</summary>
-    public string Callsign { get; set; } = "HB9DUT";
+    /// <summary>Placeholder while no callsign is configured.</summary>
+    public const string NoCall = "NOCALL";
+    private string _callsign = NoCall;
+    /// <summary>Amateur radio callsign shown in the window title ("CALL - TCI-Meter"); empty becomes "NOCALL".</summary>
+    public string Callsign
+    {
+        get => _callsign;
+        set => _callsign = string.IsNullOrWhiteSpace(value) ? NoCall : value.Trim();
+    }
     /// <summary>UI language: "auto" (follow Windows), "de" or "en".</summary>
     public string Language { get; set; } = "auto";
     /// <summary>Dial/window theme: "dark" or "light".</summary>

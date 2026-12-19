@@ -33,10 +33,13 @@ public partial class MainWindow : Window
         InitializeComponent();
         ApplyLanguage();
         ApplyTheme();
+        WindowPlacement.Restore(this);
         _tci = new TciClient(_settings);
         if (!_demo) _tci.Start();
 
         CompositionTarget.Rendering += OnRender;
+        Closing += (_, _) => WindowPlacement.Save(this);
+        Application.Current.SessionEnding += (_, _) => WindowPlacement.Save(this); // Windows sign-out or shutdown
         Closed += (_, _) => { CompositionTarget.Rendering -= OnRender; _tci.Stop(); };
     }
 

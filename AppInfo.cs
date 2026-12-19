@@ -26,7 +26,6 @@ public static class AppInfo
     /// <summary>One-liner for footers, e.g. "TCI-Meter 1.0.0 · © 2026, HB9DUT · GPL-3.0+".</summary>
     public static string CopyrightLine => $"{ProductName} {Version} · © 2026, HB9DUT · GPL-3.0+";
 
-    /// <summary>Window title: "CALL - TCI-Meter", or just "TCI-Meter" without a callsign.</summary>
-    public static string Title(string? callsign) =>
-        string.IsNullOrWhiteSpace(callsign) ? ProductName : $"{callsign.Trim()} - {ProductName}";
+    /// <summary>Window title: "CALL - TCI-Meter".</summary>
+    public static string Title(string callsign) => $"{callsign} - {ProductName}";
 }
